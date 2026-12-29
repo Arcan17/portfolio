@@ -1,11 +1,11 @@
 # Portfolio — Bastian Altamirano
 
-Personal portfolio website built with Next.js 14 and TypeScript.  
+Personal portfolio website built with Next.js 15 and TypeScript.  
 Deploy-ready for Vercel.
 
 ## Stack
 
-- **Framework:** Next.js 14 (App Router)
+- **Framework:** Next.js 15 (App Router)
 - **Language:** TypeScript
 - **Styles:** plain CSS with variables, light and dark
 - **Type:** Mona Sans and JetBrains Mono, self-hosted
