@@ -1,21 +1,21 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
-import Services from "@/components/Services";
+import System from "@/components/System";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main>
+    <>
       <Navbar />
-      <Hero />
-      <Projects />
-      <Services />
-      <About />
-      <Contact />
-      <Footer />
-    </main>
+      <main>
+        <Hero />
+        <Projects />
+        <System />
+        <About />
+        <Contact />
+      </main>
+    </>
   );
 }

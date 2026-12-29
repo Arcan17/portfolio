@@ -1,278 +1,147 @@
 export type Lang = "en" | "es";
 
-const translations = {
-  en: {
-    nav: {
-      projects: "Projects",
-      services: "Services",
-      about: "About",
-      contact: "Contact",
-    },
-    hero: {
-      badge: "Open to remote roles & freelance projects",
-      headline1: "Python Backend & Applied AI Engineer",
-      headline2: "building production APIs, AI agents and RAG systems.",
-      sub: "I build <b>FastAPI/Django backends</b>, <b>async processing systems</b>, <b>data automation workflows</b>, and <b>AI-powered tools</b> — all with Docker, PostgreSQL, CI/CD and automated testing.",
-      btnProjects: "View Projects",
-      btnContact: "Contact Me",
-    },
-    projects: {
-      tag: "Work",
-      title: "Projects",
-      subtitle:
-        "Production-grade tools built with modern Python and AI — open source and documented.",
-      moreGithub: "More on GitHub",
-      screenshotSoon: "Screenshot coming soon",
-      githubLabel: "GitHub",
-      releaseLabel: "Release",
-      items: [
-        {
-          title: "AgentForge",
-          description:
-            "Production-grade multi-agent research pipeline built with LangGraph and FastAPI. A task description becomes a structured report in minutes: Planner → Researcher → Analyst → Critic → Writer, with automatic revision loops, human-in-the-loop approval via SSE streaming, source citations, cost tracking and a Next.js dashboard. Celery + Redis keeps the API responsive while agents run in the background.",
-        },
-        {
-          title: "PrivRAG",
-          description:
-            "Privacy-preserving RAG pipeline for enterprise documents — live on Railway. Strips Chilean RUT, emails and phone numbers before embedding: raw PII never reaches the LLM. Local ONNX embeddings via fastembed (no API key needed). SHA256 query cache (30–45% hit rate), cosine threshold filtering (0.75), and a retrieval eval suite with Precision@1 validation on a controlled dataset. 61 automated tests.",
-        },
-        {
-          title: "IntegrationOps",
-          description:
-            "Backend platform for data ingestion, validation, async processing, webhooks and audit trail — modeled as a realistic internal company tool. CSV/XLSX upload with row-level validation, async Celery+Redis jobs with bounded retries, HMAC-SHA256 signed webhooks, CSV/XLSX exports and a full operational audit log. JWT auth with role-based access control (admin/operator/viewer). Includes a Next.js + TypeScript dashboard covering uploads, validation errors, jobs, exports and audit logs. Alembic migrations, Docker Compose, pytest suite, GitHub Actions CI.",
-        },
-        {
-          title: "Real Estate ETL Pipeline",
-          description:
-            "End-to-end ETL for Chilean real estate listings. Scrapes ~240 live listings with Scrapling (anti-bot fingerprinting), normalizes data with Polars, loads into DuckDB, exposes a FastAPI query layer with Excel/XLSX export and a Streamlit dashboard with interactive filters. Live on Railway.",
-        },
-        {
-          title: "Crypto Whale Tracker",
-          description:
-            "Real-time Ethereum on-chain intelligence pipeline. Streams pending transactions via WebSocket, detects whale movements above a configurable USD threshold, labels known exchange/DeFi/bridge wallets, stores alerts in PostgreSQL and sends instant Telegram notifications. Exposes a FastAPI REST API with paginated queries, CSV/XLSX export endpoints and wallet intelligence summaries. 30 automated tests.",
-        },
-        {
-          title: "PeopleOps Workflow API",
-          description:
-            "Production-grade HR workflow API built with Django REST Framework. Manages the full lifecycle of employee requests: creation, approval and rejection with role-based access control (admin / manager / employee). Includes JWT auth, Celery async tasks, PostgreSQL, magic-bytes file validation, aggregated reports with CSV export and 89 automated tests at 92% coverage.",
-        },
-        {
-          title: "AI Support Bot",
-          description:
-            "AI chatbot API with multi-turn memory and RAG over uploaded documents. Users upload TXT, PDF or CSV files, ask questions and receive answers with cited sources. Built with FastAPI, LangChain, OpenAI and ChromaDB. Includes a Streamlit demo UI, sample FAQ and 58 automated tests.",
-        },
-        {
-          title: "Automation Toolkit",
-          description:
-            "Full-stack data automation platform. Upload CSV/Excel files, clean data automatically — remove duplicates, fix missing values, normalize formats — generate Excel reports and schedule recurring tasks with optional alerts. Production-ready with FastAPI backend, Streamlit dashboard and Docker support.",
-        },
-      ],
-    },
-    services: {
-      tag: "What I build",
-      title: "Services",
-      subtitle:
-        "From a single automation script to a full backend system — I build things that actually ship.",
-      items: [
-        {
-          icon: "🤖",
-          title: "Multi-Agent AI Pipelines",
-          description:
-            "Autonomous research and processing workflows built with LangGraph. Agents that plan, search the web, analyse, self-critique and write — with human approval gates and real-time streaming.",
-        },
-        {
-          icon: "⚡",
-          title: "Backend APIs",
-          description:
-            "Production REST APIs with Django REST Framework or FastAPI — role-based access, JWT auth, PostgreSQL, async tasks with Celery and full Swagger documentation.",
-        },
-        {
-          icon: "🔒",
-          title: "Privacy-Preserving RAG",
-          description:
-            "Document Q&A systems that strip PII before it reaches the LLM. RUT, email and phone detection, semantic chunking, ChromaDB vector search and response caching.",
-        },
-        {
-          icon: "📊",
-          title: "Data Automation & ETL",
-          description:
-            "End-to-end pipelines that ingest, clean, transform and export your data. Scheduled tasks, multi-channel alerts (Telegram, Email, WhatsApp) and Streamlit dashboards.",
-        },
-        {
-          icon: "🕷️",
-          title: "Web Scraping & Reporting",
-          description:
-            "Automated data collection with anti-bot fingerprinting, normalization with Polars, storage in PostgreSQL or DuckDB, and Excel/CSV exports ready to share.",
-        },
-        {
-          icon: "🔗",
-          title: "Bot & API Integrations",
-          description:
-            "Telegram bots, WhatsApp webhooks and third-party API connectors that plug into your existing systems and automate repetitive business tasks.",
-        },
-      ],
-    },
-    about: {
-      tag: "Background",
-      title: "About me",
-      subtitle:
-        "AI Backend Engineer focused on RAG systems, multi-agent pipelines and production Python APIs.",
-      p1: "I build production-ready REST APIs, backend automation platforms and AI-powered services. Recent work includes IntegrationOps — a full-stack platform with RBAC, async job processing, HMAC-signed webhooks and audit logs — and PrivRAG, a privacy-preserving RAG API with PII stripping and SHA256 caching deployed live on Railway.",
-      p2: "My work focuses on real engineering problems: building backends that handle real-world data reliably, automating workflows end-to-end, and shipping AI-powered services with proper testing, observability and documentation.",
-      p3: "Every project I ship includes documentation, tests and a clear README — because production code needs to be maintainable, not just functional.",
-      btnGithub: "GitHub profile",
-      btnLinkedin: "LinkedIn",
-      stackCategories: ["Backend", "AI / Data", "Frontend", "DevOps"],
-    },
-    contact: {
-      tag: "Get in touch",
-      title: "Contact",
-      subtitle:
-        "Open to remote backend roles and freelance projects. Let's talk about what you need to build.",
-      availability:
-        "Open to remote roles & freelance · Python · FastAPI · Django · PostgreSQL · Celery · Redis · Docker · LangGraph · RAG",
-    },
-    footer: {
-      copyright: "Bastian Altamirano",
-    },
-  },
+type Copy = {
+  nav: { products: string; system: string; about: string; contact: string; toggle: string; toggleLabel: string };
+  hero: { line: string; role: string; focus: string; sub: string; contact: string; github: string };
+  products: {
+    title: string; lead: string; more: string;
+    recadora: { line: string; state: string; note: string; go: string };
+    arcan: Card; evalgate: Card; aico: Card; iops: Card;
+    others: { name: string; repo: string; line: string }[];
+  };
+  system: { title: string; lead: string; steps: { name: string; line: string }[]; audit: string; auditLine: string };
+  ai: { title: string; p1: string; p2: string };
+  skills: { title: string; items: [string, string][] };
+  contact: { title: string; line: string; linkedin: string; email: string };
+  footer: string;
+};
+type Card = { line: string; state: string; go: string; flow: string[]; alt: string };
 
-  es: {
-    nav: {
-      projects: "Proyectos",
-      services: "Servicios",
-      about: "Sobre mí",
-      contact: "Contacto",
-    },
+const translations: Record<Lang, Copy> = {
+  en: {
+    nav: { products: "Products", system: "How I design", about: "How I work", contact: "Contact", toggle: "ES", toggleLabel: "Ver en español" },
     hero: {
-      badge: "Disponible para roles remotos y proyectos freelance",
-      headline1: "Python Backend & Applied AI Engineer",
-      headline2:
-        "construyendo APIs de producción, agentes de IA y sistemas RAG.",
-      sub: "Construyo <b>backends con FastAPI/Django</b>, <b>sistemas de procesamiento async</b>, <b>workflows de automatización de datos</b> y <b>herramientas con IA</b> — con Docker, PostgreSQL, CI/CD y testing automatizado.",
-      btnProjects: "Ver Proyectos",
-      btnContact: "Contactar",
+      line: "Building software, automating workflows, integrating AI.",
+      role: "Software Engineer",
+      focus: "Applied AI & Automation",
+      sub: "I take products from the first idea to a tested release: interface, API, database, integrations and deployment.",
+      contact: "Contact me on LinkedIn",
+      github: "See my GitHub",
     },
-    projects: {
-      tag: "Trabajo",
-      title: "Proyectos",
-      subtitle:
-        "Herramientas de nivel productivo construidas con Python moderno e IA — open source y documentadas.",
-      moreGithub: "Más en GitHub",
-      screenshotSoon: "Captura próximamente",
-      githubLabel: "GitHub",
-      releaseLabel: "Release",
-      items: [
-        {
-          title: "AgentForge",
-          description:
-            "Pipeline multi-agente de nivel productivo construido con LangGraph y FastAPI. Una descripción de tarea se convierte en un informe estructurado en minutos: Planificador → Investigador → Analista → Crítico → Escritor, con loops de revisión automáticos, aprobación humana en el loop vía SSE, citas de fuentes, tracking de costos y dashboard en Next.js. Celery + Redis mantiene la API responsiva mientras los agentes ejecutan en segundo plano.",
-        },
-        {
-          title: "PrivRAG",
-          description:
-            "Pipeline RAG con privacidad preservada para documentos empresariales — en producción en Railway. Elimina RUT chileno, emails y teléfonos antes del embedding: los datos sensibles nunca llegan al LLM. Embeddings locales ONNX sin API key. Caché SHA256 (30–45% hit rate), filtrado por umbral coseno (0.75) y suite de evaluación RAG con Precision@1 sobre dataset controlado. 61 tests automatizados.",
-        },
-        {
-          title: "IntegrationOps",
-          description:
-            "Plataforma backend para ingesta de datos, validación, procesamiento async, webhooks y auditoría operacional — modelada como una herramienta interna real de empresa. Carga CSV/XLSX con validación por fila, jobs async Celery+Redis con reintentos acotados, webhooks firmados HMAC-SHA256, exportaciones CSV/XLSX y un log de auditoría completo. Auth JWT con control de acceso por roles (admin/operador/viewer). Incluye dashboard Next.js + TypeScript con vistas de uploads, errores de validación, jobs, exports y logs. Migraciones Alembic, Docker Compose, suite pytest, CI con GitHub Actions.",
-        },
-        {
-          title: "Real Estate ETL Pipeline",
-          description:
-            "ETL end-to-end para listados inmobiliarios en Chile. Scraping de ~240 propiedades con Scrapling (anti-fingerprinting), normalización con Polars, carga en DuckDB, endpoint FastAPI con exportación Excel/XLSX y dashboard Streamlit con filtros interactivos. En producción en Railway.",
-        },
-        {
-          title: "Crypto Whale Tracker",
-          description:
-            "Pipeline de inteligencia on-chain en tiempo real sobre Ethereum. Transmite transacciones pendientes vía WebSocket, detecta movimientos whale sobre un umbral configurable en USD, etiqueta wallets conocidas de exchanges/DeFi/bridges, almacena alertas en PostgreSQL y envía notificaciones instantáneas por Telegram. Expone una API REST FastAPI con queries paginadas, endpoints de exportación CSV/XLSX y resúmenes de wallet intelligence. 30 tests automatizados.",
-        },
-        {
-          title: "PeopleOps Workflow API",
-          description:
-            "API de RRHH de nivel productivo construida con Django REST Framework. Gestiona el ciclo completo de solicitudes de empleados: creación, aprobación y rechazo con control de acceso por roles (admin / manager / empleado). Incluye auth JWT, tareas async con Celery, PostgreSQL, validación de archivos por magic bytes, reportes con exportación CSV y 89 tests automatizados con 92% de cobertura.",
-        },
-        {
-          title: "AI Support Bot",
-          description:
-            "API de chatbot con memoria multi-turno y RAG sobre documentos subidos. Los usuarios cargan archivos TXT, PDF o CSV, hacen preguntas y reciben respuestas con fuentes citadas. Construido con FastAPI, LangChain, OpenAI y ChromaDB. Incluye UI demo con Streamlit, FAQ de ejemplo y 58 tests automatizados.",
-        },
-        {
-          title: "Automation Toolkit",
-          description:
-            "Plataforma de automatización de datos full-stack. Sube archivos CSV/Excel, limpia datos automáticamente — elimina duplicados, corrige valores faltantes, normaliza formatos — genera reportes Excel y programa tareas recurrentes con alertas opcionales. Listo para producción con backend FastAPI, dashboard Streamlit y soporte Docker.",
-        },
+    products: {
+      title: "Products",
+      lead: "Real screens with fictional data. Each one says how far along it is.",
+      more: "More projects",
+      recadora: {
+        line: "Customers ask, choose and order by chat. The owner sees what needs a decision.",
+        state: "Release candidate",
+        note: "No customers yet. WhatsApp, Instagram and Shopify are simulated, and the final AI evaluation is pending. Private code.",
+        go: "See how Recadora works",
+      },
+      arcan: { line: "One job tracker shared by me and several AI agents, each with its own permissions.", state: "In private use", go: "See how ARCAN Hub works", flow: ["agent", "scope", "version", "write", "audit"], alt: "ARCAN Hub: application pipeline and the week ahead, with synthetic data" },
+      evalgate: { line: "Fails your build when an AI agent gets worse, and shows you what changed.", state: "Open source, MIT", go: "Open EvalGate on GitHub", flow: ["cases", "run", "baseline", "gate", "CI"], alt: "EvalGate output of a failed gate" },
+      aico: { line: "A team of agents that asks the owner before anything happens.", state: "Local prototype", go: "Open AI Company OS on GitHub", flow: ["request", "plan", "approve", "work", "proof"], alt: "AI Company OS: a quote waiting for the owner to approve or reject it, with a fictional company" },
+      iops: { line: "Messy spreadsheets in, validated data and signed webhooks out.", state: "Open source, MIT", go: "Open IntegrationOps on GitHub", flow: ["file", "validate", "queue", "webhook"], alt: "IntegrationOps: one job that succeeded and one that failed after its retries" },
+      others: [
+        { name: "AgentForge", repo: "agentforge", line: "Research pipeline with five AI agents that pauses for human review." },
+        { name: "AgentDesk AI", repo: "agentdesk-ai", line: "Support desk where AI drafts replies and a person approves them." },
+        { name: "JobOps AI", repo: "jobops-ai", line: "Job search CRM with fit scores you can trace." },
+        { name: "Real Estate ETL", repo: "real-estate-etl", line: "Property listings collected, cleaned, analysed and exported to Excel." },
       ],
     },
-    services: {
-      tag: "Qué construyo",
-      title: "Servicios",
-      subtitle:
-        "Desde un script de automatización hasta un sistema backend completo — construyo cosas que realmente se despliegan.",
+    system: {
+      title: "How I design systems you can rely on",
+      lead: "A model can suggest anything. Nothing happens until code has checked it and, when it matters, a person has said yes.",
+      steps: [
+        { name: "Integrate", line: "Chat, APIs, files and agents over MCP." },
+        { name: "Process", line: "Workers run it; a model can propose." },
+        { name: "Validate", line: "Rules and live data, never a guess." },
+        { name: "Authorize", line: "Each user and agent has its own scope." },
+        { name: "Approve", line: "A person decides. Low-risk work skips this." },
+        { name: "Run", line: "Once, even if the message is repeated." },
+      ],
+      audit: "Audit",
+      auditLine: "who did what, when, and with which permission.",
+    },
+    ai: {
+      title: "How I work with AI",
+      p1: "I build with coding agents, mainly Claude Code. They write most of the code. I am responsible for what gets built and whether it is good enough: I decide the problem, the requirements, the design, the limits and the permissions, and I direct the work stage by stage.",
+      p2: "I accept or reject each stage with tests, real runs and, on larger projects, a second agent as reviewer. Most commits in EvalGate, AI Company OS, AgentForge and AgentDesk AI name the assistant as co-author.",
+    },
+    skills: {
+      title: "What I work with",
       items: [
-        {
-          icon: "🤖",
-          title: "Pipelines Multi-Agente con IA",
-          description:
-            "Flujos autónomos de investigación y procesamiento con LangGraph. Agentes que planifican, buscan en la web, analizan, se auto-critican y redactan — con aprobación humana y streaming en tiempo real.",
-        },
-        {
-          icon: "⚡",
-          title: "APIs Backend",
-          description:
-            "APIs REST con Django REST Framework o FastAPI — control de acceso por roles, auth JWT, PostgreSQL, tareas async con Celery y documentación Swagger completa.",
-        },
-        {
-          icon: "🔒",
-          title: "RAG con Privacidad Preservada",
-          description:
-            "Sistemas de preguntas sobre documentos que eliminan datos sensibles antes de llegar al LLM. Detección de RUT, email y teléfono, chunking semántico y caché de respuestas.",
-        },
-        {
-          icon: "📊",
-          title: "Automatización de Datos y ETL",
-          description:
-            "Pipelines end-to-end que ingestan, limpian, transforman y exportan tus datos. Tareas programadas, alertas multi-canal (Telegram, Email, WhatsApp) y dashboards Streamlit.",
-        },
-        {
-          icon: "🕷️",
-          title: "Scraping y Reportes Automáticos",
-          description:
-            "Recolección automatizada con anti-fingerprinting, normalización con Polars, almacenamiento en PostgreSQL o DuckDB y exportación Excel/CSV lista para compartir.",
-        },
-        {
-          icon: "🔗",
-          title: "Bots e Integraciones de APIs",
-          description:
-            "Bots de Telegram, webhooks de WhatsApp y conectores de APIs de terceros que se integran a tus sistemas actuales y automatizan tareas repetitivas del negocio.",
-        },
+        ["Products and APIs", "Python, FastAPI, TypeScript, Next.js, React, PostgreSQL, SQLAlchemy"],
+        ["Agents and LLMs", "MCP, LangGraph, RAG, tool calling, human approval, evaluation"],
+        ["Automation", "Celery, Redis, signed webhooks, data pipelines, Telegram"],
+        ["Quality and operations", "pytest, Playwright, GitHub Actions, Docker, Linux, access control"],
       ],
     },
-    about: {
-      tag: "Perfil",
-      title: "Sobre mí",
-      subtitle:
-        "AI Backend Engineer especializado en sistemas RAG, pipelines multi-agente y APIs Python de producción.",
-      p1: "Construyo APIs REST, plataformas de automatización backend y servicios con IA orientados a producción. Trabajo reciente incluye IntegrationOps — plataforma full-stack con RBAC, jobs async, webhooks firmados HMAC y audit log — y PrivRAG, una API RAG con PII stripping y caché SHA256 desplegada en Railway.",
-      p2: "Mi trabajo se enfoca en problemas reales de ingeniería: backends que manejan datos reales de forma confiable, automatización end-to-end de workflows, y entrega de servicios con IA con testing, observabilidad y documentación.",
-      p3: "Cada proyecto que entrego incluye documentación, tests y un README claro — porque el código de producción necesita ser mantenible, no solo funcional.",
-      btnGithub: "Perfil en GitHub",
-      btnLinkedin: "LinkedIn",
-      stackCategories: ["Backend", "IA / Datos", "Frontend", "DevOps"],
-    },
-    contact: {
-      tag: "Contacto",
-      title: "Contacto",
-      subtitle:
-        "Abierto a roles remotos backend y proyectos freelance. Hablemos sobre lo que necesitas construir.",
-      availability:
-        "Abierto a roles remotos y freelance · Python · FastAPI · Django · PostgreSQL · Celery · Redis · Docker · LangGraph · RAG",
-    },
-    footer: {
-      copyright: "Bastian Altamirano",
-    },
+    contact: { title: "Work with me", line: "I am looking for remote roles in applied AI, automation or integrations, and I take on freelance projects. Based in Viña del Mar, Chile.", linkedin: "Write to me on LinkedIn", email: "Send an email" },
+    footer: "Every person, shop and order shown here is fictional.",
   },
-} as const;
+  es: {
+    nav: { products: "Productos", system: "Cómo diseño", about: "Cómo trabajo", contact: "Contacto", toggle: "EN", toggleLabel: "View in English" },
+    hero: {
+      line: "Construyo software, automatizo procesos e integro IA.",
+      role: "Software Engineer",
+      focus: "IA aplicada y automatización",
+      sub: "Llevo productos desde la primera idea hasta una versión probada: interfaz, API, base de datos, integraciones y despliegue.",
+      contact: "Escríbeme por LinkedIn",
+      github: "Ver mi GitHub",
+    },
+    products: {
+      title: "Productos",
+      lead: "Pantallas reales con datos ficticios. Cada uno indica en qué estado está.",
+      more: "Más proyectos",
+      recadora: {
+        line: "Los clientes preguntan, eligen y piden por chat. El dueño ve lo que necesita una decisión.",
+        state: "Candidata de lanzamiento",
+        note: "Todavía sin clientes. WhatsApp, Instagram y Shopify son simulados, y falta la evaluación final de la IA. Código privado.",
+        go: "Ver cómo funciona Recadora",
+      },
+      arcan: { line: "Un registro de postulaciones que comparto con varios agentes de IA, cada uno con sus permisos.", state: "En uso privado", go: "Ver cómo funciona ARCAN Hub", flow: ["agente", "permiso", "versión", "cambio", "registro"], alt: "ARCAN Hub: postulaciones y próxima semana, con datos sintéticos" },
+      evalgate: { line: "Detiene tu entrega cuando un agente de IA empeora y te muestra qué cambió.", state: "Código abierto, MIT", go: "Abrir EvalGate en GitHub", flow: ["casos", "prueba", "referencia", "control", "CI"], alt: "Salida de EvalGate con un control fallido" },
+      aico: { line: "Un equipo de agentes que le pregunta al dueño antes de actuar.", state: "Prototipo local", go: "Abrir AI Company OS en GitHub", flow: ["pedido", "plan", "aprobación", "trabajo", "evidencia"], alt: "AI Company OS: un presupuesto espera la decisión del dueño, con una empresa ficticia" },
+      iops: { line: "Entran planillas desordenadas y salen datos validados y webhooks firmados.", state: "Código abierto, MIT", go: "Abrir IntegrationOps en GitHub", flow: ["archivo", "validación", "cola", "webhook"], alt: "IntegrationOps: un trabajo terminado y otro que falló tras sus reintentos" },
+      others: [
+        { name: "AgentForge", repo: "agentforge", line: "Investigación con cinco agentes de IA que se detiene para revisión humana." },
+        { name: "AgentDesk AI", repo: "agentdesk-ai", line: "Mesa de soporte donde la IA redacta y una persona aprueba." },
+        { name: "JobOps AI", repo: "jobops-ai", line: "CRM de búsqueda de empleo con puntajes que se pueden explicar." },
+        { name: "Real Estate ETL", repo: "real-estate-etl", line: "Avisos de propiedades recopilados, limpios, analizados y exportados a Excel." },
+      ],
+    },
+    system: {
+      title: "Cómo diseño sistemas confiables",
+      lead: "Un modelo puede sugerir cualquier cosa. Nada ocurre hasta que el código lo comprueba y, cuando importa, una persona dice que sí.",
+      steps: [
+        { name: "Integrar", line: "Chat, APIs, archivos y agentes por MCP." },
+        { name: "Procesar", line: "Lo ejecutan procesos; un modelo puede proponer." },
+        { name: "Validar", line: "Reglas y datos reales, nunca una suposición." },
+        { name: "Autorizar", line: "Cada persona y agente tiene su permiso." },
+        { name: "Aprobar", line: "Decide una persona. Lo de bajo riesgo no pasa por aquí." },
+        { name: "Ejecutar", line: "Una vez, aunque el mensaje se repita." },
+      ],
+      audit: "Auditoría",
+      auditLine: "quién hizo qué, cuándo y con qué permiso.",
+    },
+    ai: {
+      title: "Cómo trabajo con IA",
+      p1: "Construyo con agentes de programación, sobre todo Claude Code. Ellos escriben la mayor parte del código. Yo respondo por lo que se construye y por su calidad: decido el problema, los requisitos, el diseño, los límites y los permisos, y dirijo el trabajo etapa por etapa.",
+      p2: "Acepto o rechazo cada etapa con pruebas, ejecuciones reales y, en los proyectos más grandes, un segundo agente que revisa. La mayoría de los commits de EvalGate, AI Company OS, AgentForge y AgentDesk AI nombran al asistente como coautor.",
+    },
+    skills: {
+      title: "Con qué trabajo",
+      items: [
+        ["Productos y APIs", "Python, FastAPI, TypeScript, Next.js, React, PostgreSQL, SQLAlchemy"],
+        ["Agentes y LLM", "MCP, LangGraph, RAG, uso de herramientas, aprobación humana, evaluación"],
+        ["Automatización", "Celery, Redis, webhooks firmados, procesos de datos, Telegram"],
+        ["Calidad y operación", "pytest, Playwright, GitHub Actions, Docker, Linux, control de acceso"],
+      ],
+    },
+    contact: { title: "Trabajemos juntos", line: "Busco trabajo remoto en IA aplicada, automatización o integraciones, y tomo proyectos freelance. Vivo en Viña del Mar, Chile.", linkedin: "Escríbeme por LinkedIn", email: "Enviar un correo" },
+    footer: "Todas las personas, tiendas y pedidos que aparecen aquí son ficticios.",
+  },
+};
 
 export default translations;

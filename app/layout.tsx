@@ -1,40 +1,27 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 
+const mona = localFont({ src: "./fonts/MonaSans.woff2", weight: "200 900", variable: "--font-mona", declarations: [{ prop: "font-stretch", value: "75% 125%" }] });
+const jetbrains = localFont({ src: "./fonts/JetBrainsMono-Regular.woff2", weight: "400", variable: "--font-jb", preload: false });
+
+const title = "Bastian Altamirano | Software Engineer, Applied AI & Automation";
+const description = "Building software, automating workflows, integrating AI. Products, AI agents, MCP, Python and TypeScript.";
+
 export const metadata: Metadata = {
-  title: "Bastian Altamirano — Python Backend & Applied AI Engineer",
-  description:
-    "Python Backend & Applied AI Engineer building production APIs, AI agents and RAG systems. FastAPI, LangGraph, RAG, Celery, PostgreSQL, Docker, CI/CD.",
-  keywords: [
-    "Python developer",
-    "Backend engineer",
-    "Applied AI engineer",
-    "AI agents",
-    "LangGraph",
-    "FastAPI",
-    "RAG",
-    "automation",
-    "remote",
-    "freelance",
-  ],
+  metadataBase: new URL("https://portfolio-seven-dusky-80.vercel.app"),
+  title,
+  description,
   authors: [{ name: "Bastian Altamirano" }],
-  openGraph: {
-    title: "Bastian Altamirano — Python Backend & Applied AI Engineer",
-    description:
-      "Python Backend & Applied AI Engineer building production APIs, AI agents and RAG systems.",
-    type: "website",
-  },
+  openGraph: { title, description, type: "website", images: [{ url: "/og.png", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="bg-[#080b12] text-slate-100 antialiased">
+    <html lang="en" className={`${mona.variable} ${jetbrains.variable}`}>
+      <body>
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
